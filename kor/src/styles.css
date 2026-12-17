@@ -379,3 +379,10 @@ main:has(.pagina-prenda){max-width:none;padding:0 0 3rem}
 .pg-ahorita:hover:not(:disabled){background:#0a0a0a;color:#fff}
 .pg-ahorita:disabled{background:#eee;color:#777;border-color:#bbb}
 .pg-nota{text-align:center;margin:.5rem 0 0}
+
+/* sin resumen a la derecha (compra realizada o carrito vacío): contenido centrado */
+.checkout.sin-resumen .pg-cuerpo{grid-template-columns:1fr}
+.checkout.sin-resumen .pg-col.izq{justify-content:center}
+.checkout.sin-resumen .pg-cabecera{display:flex;justify-content:space-between;align-items:center;padding:0 3.5rem}
+.checkout.sin-resumen .pg-cabecera .pg-col{padding:0;display:block}
+.checkout.sin-resumen .pg-cabecera .pg-in{max-width:none}
