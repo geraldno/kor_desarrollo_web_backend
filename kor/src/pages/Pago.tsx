@@ -76,6 +76,8 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
     .map((p) => ({ p, cant: Math.min(carrito.filter((c) => c === p.id).length, p.stock ?? 0) }));
   const unidades = items.reduce((s, { cant }) => s + cant, 0);
   const subtotal = items.reduce((s, { p, cant }) => s + p.precio * cant, 0);
+  // después de comprar (o con el carrito vacío) no se muestra el resumen de la derecha
+  const mostrarResumen = !pedido && items.length > 0;
   const direccionLista = f.direccion.trim() !== '' && f.ciudad.trim() !== '';
 
   const pagar = async (simulada = false) => {
@@ -117,7 +119,7 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
   ];
 
   return (
-    <div className="checkout">
+    <div className={`checkout${mostrarResumen ? '' : ' sin-resumen'}`}>
       <header className="pg-cabecera">
         <div className="pg-col izq">
           <div className="pg-in"><h1 className="marca" onClick={irHome} role="link" tabIndex={0}
@@ -236,6 +238,7 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
           </div>
         </div>
 
+        {mostrarResumen && (
         <aside className="pg-col der">
           <div className="pg-in">
             {items.map(({ p, cant }) => {
@@ -253,6 +256,7 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
             <div className="pg-total"><strong>Total</strong><span><strong>Bs {subtotal}</strong></span></div>
           </div>
         </aside>
+        )}
       </div>
     </div>
   );
