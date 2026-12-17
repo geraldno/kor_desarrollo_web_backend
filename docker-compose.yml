@@ -1,0 +1,61 @@
+# Levanta todo con:  docker compose up --build
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root123}
+      MYSQL_DATABASE: kor_db
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./kor-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD:-root123}
+      DB_NAME: kor_db
+      JWT_SECRET: ${JWT_SECRET:-cambia-esto-por-una-frase-larga-de-mas-de-32-caracteres}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@correo.com}
+      FRONTEND_URL: http://localhost:8080
+      LOCK_MINUTES: "5"
+    volumes:
+      # fotos subidas desde Vender: sobreviven a `docker compose down` y a reconstruir la imagen
+      - uploads_data:/app/uploads
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: ./kor
+      args:
+        VITE_API_URL: http://localhost:3000
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+    ports:
+      - "8081:80"
+
+volumes:
+  db_data:
+  uploads_data:

@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: archivo
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: archivo-config
+  namespace: archivo
+data:
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  DB_NAME: kor_db
+  DB_USERNAME: root
+  ADMIN_EMAIL: admin@correo.com
+  FRONTEND_URL: http://localhost:8080
+  LOCK_MINUTES: "5"
+---
+# Valores de demostración: cámbialos (y no subas claves reales a GitHub)
+apiVersion: v1
+kind: Secret
+metadata:
+  name: archivo-secretos
+  namespace: archivo
+type: Opaque
+stringData:
+  DB_PASSWORD: root123
+  MYSQL_ROOT_PASSWORD: root123
+  JWT_SECRET: cambia-esto-por-una-frase-larga-de-mas-de-32-caracteres

@@ -1,0 +1,12 @@
+# Disco persistente para las fotos de las prendas (carpeta /app/uploads del backend).
+# Sin esto, las fotos se borran cada vez que el pod se reinicia o se vuelve a desplegar.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kor-uploads
+spec:
+  accessModes:
+    - ReadWriteOnce   # un solo pod escribe a la vez: deja el backend en replicas: 1
+  resources:
+    requests:
+      storage: 5Gi
