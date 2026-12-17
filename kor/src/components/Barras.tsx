@@ -1,7 +1,7 @@
 interface Dato { etiqueta: string; valor: number; }
 interface Props { titulo: string; datos: Dato[]; prefijo?: string; }
 
-/** Gráfico de barras en SVG (sin librerías), escala solo al ancho del contenedor. */
+
 export default function Barras({ titulo, datos, prefijo = '' }: Props) {
   const max = Math.max(1, ...datos.map((d) => d.valor));
   const paso = 360 / Math.max(1, datos.length);
