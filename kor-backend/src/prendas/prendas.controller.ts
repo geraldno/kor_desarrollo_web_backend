@@ -1,6 +1,6 @@
 import { BadRequestException, Controller, Get, Post, Patch, Body, Param, ParseIntPipe, UploadedFiles, UseGuards, UseInterceptors } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
-import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { randomUUID } from 'node:crypto';
 import { extname } from 'node:path';
 import multer from 'multer';
@@ -33,7 +33,13 @@ export class PrendasController {
 
   @Post('fotos')
   @ApiBearerAuth()
-  @ApiConsumes('multipart/form-data')
+    @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: { fotos: { type: 'array', items: { type: 'string', format: 'binary' } } },
+    },
+  })
   @UseGuards(AuthGuard)
   @Roles('admin')
   @UseInterceptors(

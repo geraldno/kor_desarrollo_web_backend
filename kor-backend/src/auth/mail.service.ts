@@ -8,12 +8,7 @@ export class MailService {
 
   constructor(private readonly config: ConfigService) {}
 
-  /**
-   * Envía el enlace de recuperación. Orden de preferencia:
-   *  1. API HTTP de Brevo (BREVO_API_KEY): funciona en Render gratis, que bloquea los puertos SMTP.
-   *  2. SMTP (SMTP_HOST): sirve en local o en servidores que no bloquean SMTP.
-   *  3. Sin nada configurado: el enlace sale en la consola / Logs (modo desarrollo).
-   */
+ 
   async enviarRecuperacion(para: string, enlace: string): Promise<void> {
     const asunto = 'Recupera tu contraseña';
     const texto = `Usa este enlace para elegir una contraseña nueva (vale 15 minutos):\n${enlace}\n\nSi no lo pediste, ignora este mensaje.`;
