@@ -11,7 +11,9 @@ ENV NODE_ENV=production
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
-# carpeta de fotos: en Kubernetes se monta aquí un volumen persistente
+# fotos: se incluyen las que están en kor-backend/uploads al construir la imagen
+# (en Kubernetes / docker compose se monta además un volumen persistente en esta ruta)
 RUN mkdir -p /app/uploads
+COPY --from=build /app/uploads/ /app/uploads/
 EXPOSE 3000
 CMD ["node", "dist/main"]

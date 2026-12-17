@@ -11,8 +11,7 @@ coverage/
 .env.*
 !.env.example
 
-# fotos subidas desde Vender (se guardan en kor-backend/uploads)
-uploads/
+# (las fotos de kor-backend/uploads SÍ se suben: viajan dentro del despliegue)
 
 # zips y carpetas de trabajo
 *.zip
