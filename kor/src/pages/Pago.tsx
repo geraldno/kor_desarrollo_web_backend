@@ -63,8 +63,6 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
   });
   const [metodo, setMetodo] = useState<Metodo>('tarjeta');
   const [tarjeta, setTarjeta] = useState({ numero: '', vence: '', codigo: '', titular: '', igual: true });
-  const [codigo, setCodigo] = useState('');
-  const [errCodigo, setErrCodigo] = useState('');
   const [err, setErr] = useState<Record<string, string>>({});
   const [aviso, setAviso] = useState('');
   const [enviando, setEnviando] = useState(false);
@@ -250,11 +248,6 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
                 </div>
               );
             })}
-            <div className="pg-descuento">
-              <input value={codigo} onChange={(e) => { setCodigo(e.target.value); setErrCodigo(''); }} placeholder="Código de descuento" aria-label="Código de descuento" />
-              <button type="button" disabled={!codigo.trim()} onClick={() => setErrCodigo('Ese código no es válido.')}>Aplicar</button>
-            </div>
-            {errCodigo && <p className="pg-error">{errCodigo}</p>}
             <div className="pg-linea"><span>Subtotal · {unidades} {unidades === 1 ? 'artículo' : 'artículos'}</span><span>Bs {subtotal}</span></div>
             <div className="pg-linea suave"><span>Envío</span><span>{direccionLista ? 'Gratis' : 'Ingresa la dirección de envío'}</span></div>
             <div className="pg-total"><strong>Total</strong><span><strong>Bs {subtotal}</strong></span></div>
