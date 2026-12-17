@@ -8,7 +8,7 @@ import { UPLOADS_DIR, UPLOADS_PREFIX } from './prendas/uploads.js';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  if (process.env.TRUST_PROXY) app.set('trust proxy', 1); // detrás de un proxy (Render, nginx) para registrar la IP real
+  if (process.env.TRUST_PROXY) app.set('trust proxy', 1); 
 
   const origenes = (process.env.FRONTEND_URL ?? 'http://localhost:5173,http://localhost:8080').split(',').map((o) => o.trim());
   app.enableCors({ origin: origenes });

@@ -80,7 +80,7 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
   const subtotal = items.reduce((s, { p, cant }) => s + p.precio * cant, 0);
   const direccionLista = f.direccion.trim() !== '' && f.ciudad.trim() !== '';
 
-  const pagar = async () => {
+  const pagar = async (simulada = false) => {
     const e: Record<string, string> = {};
     if (!/^\S+@\S+\.\S+$/.test(f.correo.trim())) e.correo = 'Ingresa un correo válido';
     if (!f.nombre.trim()) e.nombre = 'Ingresa tu nombre';
@@ -89,6 +89,8 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
     if (!f.ciudad.trim()) e.ciudad = 'Ingresa tu ciudad';
     if (!f.departamento) e.departamento = 'Selecciona un departamento';
     if (!f.telefono.trim()) e.telefono = 'Ingresa un teléfono de contacto';
+    // "Pagar ahorita": compra simulada, no exige llenar los datos del formulario
+    if (simulada) for (const k of Object.keys(e)) delete e[k];
     setErr(e);
     setAviso('');
     if (Object.keys(e).length) { document.querySelector('.con-error, .pg-error')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
@@ -228,6 +230,8 @@ export default function Pago({ prendas, carrito, usuario, volver, irHome, irIngr
                   </p>
                 )}
                 <button type="submit" className="pg-pagar" disabled={enviando}>{enviando ? 'Procesando...' : 'Pagar ahora'}</button>
+                <button type="button" className="pg-pagar pg-ahorita" disabled={enviando} onClick={() => pagar(true)}>PAGAR AHORITA</button>
+                <p className="pg-suave pg-nota">Compra simulada: registra el pedido sin llenar los datos ni cobrar nada.</p>
                 <p className="pg-pie"><a href="#/pago" onClick={(e) => e.preventDefault()}>Términos y políticas</a></p>
               </form>
             )}

@@ -373,3 +373,9 @@ main:has(.pagina-prenda){max-width:none;padding:0 0 3rem}
 .pg-fila.tres .pg-caja label{font-size:.85rem}
 .pg-fila.tres .pg-caja input:focus+label,.pg-fila.tres .pg-caja input:not(:placeholder-shown)+label{font-size:.72rem}
 @media(prefers-reduced-motion:reduce){.pg-cabecera .marca span::after{animation:none}}
+
+
+.pg-ahorita{background:#fff;color:#0a0a0a;border:2px solid #0a0a0a;margin-top:.7rem;letter-spacing:.04em}
+.pg-ahorita:hover:not(:disabled){background:#0a0a0a;color:#fff}
+.pg-ahorita:disabled{background:#eee;color:#777;border-color:#bbb}
+.pg-nota{text-align:center;margin:.5rem 0 0}
